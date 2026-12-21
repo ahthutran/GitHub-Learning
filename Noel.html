@@ -194,7 +194,7 @@
   </section>
 
   <section class="tree" id="s2">
-    <h3 class="sec title-font">Cây thông của chúng mình</h3>
+    <h3 class="sec title-font">Cây thông xinh iuu</h3>
     <p class="desc">Chạm vào các quả châu và ngôi sao trên đỉnh cây nhé ✨</p>
 
     <svg viewBox="0 0 300 400" aria-label="Cây thông Noel">
@@ -261,7 +261,7 @@
         <circle class="bauble" cx="228" cy="260" r="8" fill="#ffd166"/>
         <circle class="bauble" cx="150" cy="268" r="8" fill="#e63946"/>
         <circle class="bauble" cx="110" cy="298" r="7.5" fill="#ffd166"/>
-        <circle class="bauble" cx="190" cy="298" r="7.5" fill="#e63946"/>
+        <circle class="bauble" cx="190" cy="298" r="7.5" fill="#ff9ff3"/>
         <circle class="bauble" cx="52" cy="334" r="8" fill="#e63946"/>
         <circle class="bauble" cx="248" cy="334" r="8" fill="#3a86ff"/>
         <circle class="bauble" cx="150" cy="340" r="8" fill="#ffd166"/>
@@ -369,7 +369,7 @@
     W=window.innerWidth; H=window.innerHeight;
     cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0);
     var ns=Math.max(30,Math.min(70,Math.round(W/20)));
-    var nf=reduced?25:Math.max(45,Math.min(120,Math.round(W/11)));
+    var nf=reduced?25:Math.max(45,Math.min(200,Math.round(W/11)));
     stars=[]; for(var i=0;i<ns;i++) stars.push({x:Math.random()*W,y:Math.random()*H*.75,r:Math.random()*1.4+.4,p:Math.random()*6.28,s:Math.random()*1.5+.5});
     snow=[];  for(var j=0;j<nf;j++) snow.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.35,p:Math.random()*6.28,a:Math.random()*.5+.45});
   }
@@ -518,7 +518,7 @@
 
   /* ---------- Hộp quà ---------- */
   var giftOpen=false;
-  var SECRET='🎁 Món quà bí mật dành cho '+TO+':\nBạn chính là món quà đẹp nhất mình nhận được trong năm nay. Mình xin tặng bạn một cái ôm thật chặt và một lời hẹn đi ăn thật ngon nhé! 💝';
+  var SECRET='🎁 Món quà bí mật dành cho '+TO+':\nGiữa một cuộc đời có quá nhiều đổi thay, em mong chúng ta vẫn đủ thương nhau để không dễ dàng buông tay💝';
   $('gift').addEventListener('click',function(){
     if(giftOpen) return; giftOpen=true;
     this.classList.add('open');
