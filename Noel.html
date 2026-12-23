@@ -159,7 +159,7 @@
   }
   #finale.show{opacity:1;visibility:visible}
   #finale h2{margin:0;font-weight:400;font-size:clamp(2.2rem,10vw,4.4rem);color:var(--gold);text-shadow:0 0 22px rgba(255,217,102,.8),0 0 50px rgba(255,120,120,.5)}
-  #finale p{max-width:560px;font-size:clamp(1.1rem,4vw,1.45rem);line-height:1.6;margin:0}
+  #finale p{white-space:pre-line;max-width:560px;font-size:clamp(1.1rem,4vw,1.45rem);line-height:1.6;margin:0}
 
   #s4{display:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
@@ -195,7 +195,7 @@
 
   <section class="tree" id="s2">
     <h3 class="sec title-font">Cây thông xinh iuu</h3>
-    <p class="desc">Chạm vào các quả châu và ngôi sao trên đỉnh cây nhé ✨</p>
+    <p class="desc">Chạm vào các quả châu và ngôi sao trên đỉnh cây nhée ✨</p>
 
     <svg viewBox="0 0 300 400" aria-label="Cây thông Noel">
       <defs>
@@ -283,7 +283,7 @@
 
   <section id="s3">
     <h3 class="sec title-font">Hộp quà bí mật 🎁</h3>
-    <p class="desc">Có một món quà nhỏ đang chờ bạn. Chạm vào để mở nhé!</p>
+    <p class="desc">Có một món quà nhỏ đang chờ bạn. Chạm vào để mở nhe!</p>
     <button class="gift" id="gift" aria-label="Mở hộp quà">
       <div class="gift-glow"></div>
       <div class="gift-lid"></div>
@@ -341,18 +341,18 @@
   document.querySelectorAll('[data-from]').forEach(function(e){e.textContent=FROM});
   document.title = 'Thiệp Giáng Sinh gửi ' + TO;
 
-  var DEFAULT_LETTER = 'Giáng Sinh lại về rồi, mang theo những ngọn đèn lấp lánh và tuyết trắng nhẹ nhàng. ' +
-    'Mình muốn gửi đến bạn lời chúc ấm áp nhất: mong bạn luôn bình an, ngập tràn tiếng cười và được ở bên những người mình thương yêu. ' +
-    'Cảm ơn bạn vì đã là một phần đáng yêu trong năm vừa qua. Chúc bạn một mùa Noel thật rực rỡ!';
+  var DEFAULT_LETTER = 'Giáng Sinh lại đến ròi. ' +
+    'Em muốn gửi đến Duy Thái lời chúc ấm áp nhất: mong anh luôn bình an, ngập tràn tiếng cười và được ở bên những người mình thương yêu. ' +
+    'Cảm ơn anh vì đã là một phần đáng yêu trong năm vừa qua. Chúc anh một mùa Noel thật rực rỡ!';
   var LETTER = MSG || DEFAULT_LETTER;
 
   var WISHES = [
-    'Mong rằng dù ngoài kia có lạnh đến đâu, anh vẫn luôn cảm thấy ấm áp và hạnh phúc',
+    'Mong rằng dù ngoài kia có lạnh đến đâu thì anh vẫn sẽ luôn cảm thấy ấm áp và hạnh phúc',
     'Hy vọng em có thể góp một chút niềm vui vào những ngày bình thường của anh.',
-    'Mong mọi mệt mỏi cảu anh đều được thay bằng niềm vui, mọi dự định đều có kết quả thật tốt.',
-    '💗 Chúc anh mỗi ngày đều vui vẻ, luôn có người quan tâm và yêu thương anh thật nhiều.',
+    '🥰 Mong mọi mệt mỏi của anh đều được thay bằng thật nhìu niềm vui.',
+    'Chúc anh luôn gặp được những người tốt, những cơ hội tốt và những điều tốt đẹp.',
     '🌈 Chúc anh ngày nào cũng có chuyện vui để mong đợi.',
-    '🥰 Hôm nay cũng cố gắng vừa đủ thôi nha, đừng để bản thân quá mệt'
+    '💕 Chỉ mong anh luôn khỏe mạnh, vui vẻ và không phải lo nghĩ quá nhiều.'
   ];
 
   /* ---------- Toast ---------- */
@@ -439,7 +439,10 @@
     }
     sTimer=setTimeout(sched,100);
   }
+  var AUDIO_FILE='noel.mp3';
+var song=new Audio(AUDIO_FILE); song.loop=true; song.volume=.6;
   function startMusic(){
+  if(AUDIO_FILE){song.play().catch(function(){});playing=true;$('musicBtn').textContent='🔊';return}
     try{
       if(!actx){
         var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
@@ -450,6 +453,7 @@
     }catch(e){}
   }
   function stopMusic(){
+    if(AUDIO_FILE){song.pause();playing=false;$('musicBtn').textContent='🔇';return}
     clearTimeout(sTimer); playing=false; $('musicBtn').textContent='🔇';
     if(actx) actx.suspend();
   }
@@ -506,19 +510,19 @@
       var was=countFound(); found[w]=true;
       $('counter').textContent='Điều ước đã tìm thấy: '+countFound()+'/6';
       if(was<6 && countFound()===6){
-        setTimeout(function(){toast('Bạn đã tìm đủ 6 điều ước! 🎉');burst(W/2,H/2,90,'conf')},1200);
+        setTimeout(function(){toast('anh tìm đủ ròi á:> 🎉');burst(W/2,H/2,90,'conf')},1200);
       }
     });
   });
   $('star').addEventListener('click',function(){
     var r=this.getBoundingClientRect();
     burst(r.left+r.width/2,r.top+r.height/2,60,'spark');
-    toast('Ngôi sao Giáng Sinh chúc bạn mọi điều ước thành sự thật ⭐');
+    toast('Ngôi sao Giáng Sinh chúc anh mọi điều ước thành sự thật ⭐');
   });
 
   /* ---------- Hộp quà ---------- */
   var giftOpen=false;
-  var SECRET='🎁 Món quà bí mật dành cho '+TO+':\nGiữa một cuộc đời có quá nhiều đổi thay, em mong chúng ta vẫn đủ thương nhau để không dễ dàng buông tay💝';
+  var SECRET='Gửi '+TO+'!\nGiữa một cuộc đời có quá nhiều đổi thay, em mong chúng ta vẫn đủ thương nhau để không dễ dàng buông tay💝';
   $('gift').addEventListener('click',function(){
     if(giftOpen) return; giftOpen=true;
     this.classList.add('open');
@@ -530,8 +534,8 @@
   /* ---------- Kết thúc ---------- */
   var fwTimer=null;
   $('finaleBtn').addEventListener('click',function(){
-    if(!giftOpen){toast('Hãy mở hộp quà bí mật trước nhé 🎁');return}
-    $('finaleText').textContent='Chúc '+TO+' một mùa Giáng Sinh ngập tràn yêu thương, một năm mới bình an, may mắn và thật nhiều niềm vui. Ho ho ho! 🎅🎄';
+    if(!giftOpen){toast('Mở hộp quà bí mật trước đii 🎁');return}
+    $('finaleText').textContent='Chúc '+TO+' một mùa Giáng Sinh ngập tràn yêu thương, một năm mới bình an, may mắn và thật nhiều niềm vui. Ho ho ho! 🎅🎄.\nYêu anh nhìuu';
     $('finale').classList.add('show');
     var n=0; burst(W/2,H*.4,120,'conf');
     clearInterval(fwTimer);
